@@ -1,6 +1,8 @@
+
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
         TicTacToe game = new TicTacToe();
         game.play();
@@ -8,6 +10,7 @@ public class Main {
 }
 
 class TicTacToe {
+
     private final char[][] board = new char[3][3];
     private char currentPlayer;
     private final Scanner scanner = new Scanner(System.in);
@@ -31,10 +34,14 @@ class TicTacToe {
             System.out.print(r + " ");
             for (int c = 0; c < 3; c++) {
                 System.out.print(board[r][c]);
-                if (c < 2) System.out.print("|");
+                if (c < 2) {
+                    System.out.print("|");
+                }
             }
             System.out.println();
-            if (r < 2) System.out.println("  -----");
+            if (r < 2) {
+                System.out.println("  -----");
+            }
         }
     }
 
@@ -54,19 +61,29 @@ class TicTacToe {
     private boolean checkWin() {
         // rows and cols
         for (int i = 0; i < 3; i++) {
-            if (board[i][0] == currentPlayer && board[i][1] == currentPlayer && board[i][2] == currentPlayer) return true;
-            if (board[0][i] == currentPlayer && board[1][i] == currentPlayer && board[2][i] == currentPlayer) return true;
+            if (board[i][0] == currentPlayer && board[i][1] == currentPlayer && board[i][2] == currentPlayer) {
+                return true;
+            }
+            if (board[0][i] == currentPlayer && board[1][i] == currentPlayer && board[2][i] == currentPlayer) {
+                return true;
+            }
         }
         // diagonals
-        if (board[0][0] == currentPlayer && board[1][1] == currentPlayer && board[2][2] == currentPlayer) return true;
-        if (board[0][2] == currentPlayer && board[1][1] == currentPlayer && board[2][0] == currentPlayer) return true;
+        if (board[0][0] == currentPlayer && board[1][1] == currentPlayer && board[2][2] == currentPlayer) {
+            return true;
+        }
+        if (board[0][2] == currentPlayer && board[1][1] == currentPlayer && board[2][0] == currentPlayer) {
+            return true;
+        }
         return false;
     }
 
     private boolean boardFull() {
         for (int r = 0; r < 3; r++) {
             for (int c = 0; c < 3; c++) {
-                if (board[r][c] == ' ') return false;
+                if (board[r][c] == ' ') {
+                    return false;
+                }
             }
         }
         return true;
@@ -98,7 +115,9 @@ class TicTacToe {
                     continue;
                 }
 
-                if (!move(row, col)) continue;
+                if (!move(row, col)) {
+                    continue;
+                }
 
                 if (checkWin()) {
                     printBoard();
@@ -119,5 +138,6 @@ class TicTacToe {
         }
 
         System.out.println("Thanks for playing!");
+        System.out.println("ciao");
     }
 }
